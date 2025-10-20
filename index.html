@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali Wishes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        header {
+            margin-bottom: 3rem;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255,215,0,0.7);
+            animation: glow 2s infinite alternate;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ffd700;
+        }
+        
+        .diya-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .diya {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .diya:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .diya:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        .diya:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+        
+        .diya-base {
+            width: 100%;
+            height: 60px;
+            background: #ff5722;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 0 10px rgba(255,87,34,0.7);
+        }
+        
+        .flame {
+            width: 30px;
+            height: 60px;
+            background: linear-gradient(to top, #ffd700, #ff5722, #ff9800);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.8s infinite alternate;
+            box-shadow: 0 0 20px rgba(255,215,0,0.8);
+        }
+        
+        .wishes {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .wishes h2 {
+            font-family: 'Playfair Display', serif;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .wishes p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffd700;
+            animation: explode 3s forwards;
+        }
+        
+        .rangoli {
+            width: 300px;
+            height: 300px;
+            margin: 2rem auto;
+            background: radial-gradient(circle, #ffd700, #ff5722, #9c27b0);
+            border-radius: 50%;
+            opacity: 0.7;
+            filter: blur(20px);
+            animation: rotate 20s linear infinite;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin: 2rem 0;
+            color: #ffd700;
+            text-shadow: 0 0 5px rgba(255,215,0,0.5);
+        }
+        
+        footer {
+            margin-top: 3rem;
+            padding: 1rem;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255,215,0,0.7);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255,215,0,0.9), 0 0 30px rgba(255,215,0,0.6);
+            }
+        }
+        
+        @keyframes flicker {
+            0%, 100% {
+                transform: translateX(-50%) scaleY(1);
+            }
+            50% {
+                transform: translateX(-50%) scaleY(1.1);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .diya {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .wishes h2 {
+                font-size: 2rem;
+            }
+            
+            .wishes p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Diwali</h1>
+            <div class="subtitle">May the festival of lights brighten your life with joy and prosperity</div>
+        </header>
+        
+        <div class="diya-container">
+            <div class="diya">
+                <div class="diya-base"></div>
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="diya-base"></div>
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="diya-base"></div>
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="diya-base"></div>
+                <div class="flame"></div>
+            </div>
+        </div>
+        
+        <div class="rangoli"></div>
+        
+        <div class="wishes">
+            <h2>Diwali Greetings</h2>
+            <p>Wishing you and your family a Diwali filled with endless joy, prosperity, and the warmth of loved ones. May the divine light of Diwali spread into your life, bringing peace, prosperity, happiness, and good health.</p>
+            <p>As you celebrate this holy festival, may the lamps of joy, prosperity, and longevity illuminate your life and your home. Let's come together to light up the world with hope and positivity.</p>
+            
+            <div class="quote">
+                "With gleam of Diyas and the echo of the chants, may happiness and contentment fill your life. Wishing you a Happy Diwali!"
+            </div>
+        </div>
+        <!-- Watermark -->
+<div class="watermark">Made by Pranav Krishna</div>
+
+<style>
+.watermark {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+    pointer-events: none;
+}
+</style>
+        
+        <footer>
+            <p>Wishing you a sparkling Diwali and a prosperous New Year!</p>
+            <p>This code and page is the sole propert of pranavwebman-Pranav Krishna H.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create fireworks effect
+        function createFirework() {
+            const fireworksContainer = document.getElementById('fireworks');
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            // Random color
+            const colors = ['#ffd700', '#ff5722', '#9c27b0', '#4caf50', '#2196f3'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            firework.style.background = color;
+            firework.style.boxShadow = `0 0 10px ${color}`;
+            
+            // Random movement
+            const tx = (Math.random() - 0.5) * 200;
+            const ty = (Math.random() - 0.5) * 200;
+            firework.style.setProperty('--tx', tx + 'px');
+            firework.style.setProperty('--ty', ty + 'px');
+            
+            fireworksContainer.appendChild(firework);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                firework.remove();
+            }, 3000);
+        }
+        
+        // Create multiple fireworks
+        setInterval(createFirework, 300);
+        
+        // Add some initial fireworks
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFirework, i * 100);
+        }
+    </script>
+</body>
+  </html>
